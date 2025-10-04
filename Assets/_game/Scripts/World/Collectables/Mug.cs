@@ -8,6 +8,13 @@ namespace World.Collectables
     {
         [SerializeField] private LevelData _levelData;
         [SerializeField] private ParticleSystem _vfxTaked;
+        private Collider _collider;
+
+
+        private void Awake()
+        {
+            _collider = GetComponent<Collider>();
+        }
 
 
         private void Start()
@@ -24,6 +31,8 @@ namespace World.Collectables
             {
                 _levelData.AddMug();
                 _vfxTaked.Play();
+
+                _collider.enabled = false;
 
                 GamepadTools.Vibrate(0.75f, 0.75f, 0.1f);
 

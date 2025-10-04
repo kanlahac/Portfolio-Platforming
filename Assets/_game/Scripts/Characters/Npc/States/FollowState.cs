@@ -1,4 +1,6 @@
 using DG.Tweening;
+using TMPro;
+using Ui;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,6 +13,8 @@ namespace Characters.Npc.States
         [SerializeField] private Animator _animator;
         [SerializeField] private Transform _player;
         [SerializeField] private NavMeshAgent _agent;
+        [SerializeField] private TextMeshProUGUI _questText;
+        [SerializeField] private LevelData _levelData;
 
 
         private bool _isActive;
@@ -27,6 +31,10 @@ namespace Characters.Npc.States
 
             _animator.SetBool("Awaken", true);
             _agent.ResetPath();
+
+            _questText.text = "Bring the Viking warrior home";
+            
+            _levelData.SetLevelQuest();
         }
 
 

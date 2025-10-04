@@ -27,7 +27,7 @@ namespace Interactables
             string text = _dialogData.DialogList[Random.Range(0, _dialogData.DialogList.Length)];
 
             _dialogText.text = text;
-            _animator.SetTrigger("Cheer");
+            if (_animator != null) _animator.SetTrigger("Cheer");
 
             _dialog.ShowUi(_dialogDuration);
 
