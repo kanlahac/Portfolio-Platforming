@@ -2,6 +2,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Tools;
+using UnityEngine.Events;
 
 namespace Characters.Player
 {
@@ -12,6 +13,7 @@ namespace Characters.Player
         [SerializeField] private InputActionReference _jumpAction;
         private CharacterController _characterController;
         private IPlayerController _playerController;
+        private bool _isAirborne;
 
 
         private void Awake()
@@ -33,6 +35,26 @@ namespace Characters.Player
         }
 
 
+        private void Update()
+        {
+            bool isGrounded = _characterController.isGrounded;
+
+            if (isGrounded)
+            {
+                if (_isAirborne)
+                {
+                    Landed();
+                    
+                    _isAirborne = false;
+                }
+            }
+            else
+            {
+                _isAirborne = true;
+            }
+        }
+
+
         private void Jump(InputAction.CallbackContext context)
         {
             if (_characterController.isGrounded == false) return;
@@ -43,6 +65,14 @@ namespace Characters.Player
                 .SetLoops(2, LoopType.Yoyo);
 
             _playerController.AddForce(Vector3.up, _characterData.RuntimeStats.JumpForce);
+
+            _isAirborne = true;
+        }
+
+
+        private void Landed()
+        {
+            
         }
     }
 }

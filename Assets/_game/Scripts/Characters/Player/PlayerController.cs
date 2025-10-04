@@ -35,6 +35,8 @@ namespace Characters.Player
 
         private void Update()
         {
+            if (_characterController.enabled == false) return;
+
             Vector2 moveInput = _moveAction.action.ReadValue<Vector2>();
             Vector3 move = new Vector3(
                 moveInput.x,
@@ -70,7 +72,6 @@ namespace Characters.Player
 
             _animator.SetFloat("Move", Vector3.ClampMagnitude(move, 1f).magnitude);
             _animator.SetBool("Grounded", _characterController.isGrounded);
-
         }
 
 

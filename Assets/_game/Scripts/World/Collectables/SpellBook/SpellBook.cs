@@ -14,6 +14,8 @@ namespace World.Collectables.SpellBook
         [SerializeField] private InputActionReference _exitAction;
         [SerializeField] private LevelData _levelData;
         [SerializeField] private InternalEvent _switchInputMap;
+        [SerializeField] private GameObject _vfxPoof;
+        [SerializeField] private GameObject _vfxOut;
         private SphereCollider _collider;
         private bool IsActive;
 
@@ -49,7 +51,7 @@ namespace World.Collectables.SpellBook
         private void Update()
         {
             if (IsActive == false) return;
-            
+
             transform.LookAt(Camera.main.transform);
         }
 
@@ -66,6 +68,10 @@ namespace World.Collectables.SpellBook
         public void StartCollect()
         {
             _collider.enabled = false;
+
+            GamepadTools.Vibrate(0.75f, 0.75f, 0.25f);
+
+            ActiveParticles(_vfxPoof);
 
             _switchInputMap.Event.Invoke();
 
@@ -87,9 +93,10 @@ namespace World.Collectables.SpellBook
 
             sequence.AppendCallback(() =>
             {
-                // BOOOM
                 _closeBook.localScale = Vector3.zero;
                 _openBook.localScale = Vector3.one;
+
+                ActiveParticles(_vfxOut);
 
                 _bookCamera.Priority = 20;
 
@@ -123,10 +130,8 @@ namespace World.Collectables.SpellBook
 
             sequence.AppendCallback(() =>
             {
-                // BOOOM
+                _switchInputMap.Event.Invoke();
 
-                 _switchInputMap.Event.Invoke();
-                 
                 IsActive = false;
                 gameObject.SetActive(false);
             });
@@ -142,6 +147,13 @@ namespace World.Collectables.SpellBook
             transform.DOLocalRotate(new Vector3(0, 360, 0), 5, RotateMode.LocalAxisAdd)
                 .SetEase(Ease.Linear)
                 .SetLoops(-1, LoopType.Incremental);
+        }
+
+
+        private void ActiveParticles(GameObject particleObject)
+        {
+            GameObject particle = Instantiate(particleObject, transform);
+            particle.SetActive(true);
         }
     }
 }

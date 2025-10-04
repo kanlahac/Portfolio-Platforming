@@ -8,6 +8,9 @@ namespace Characters.Npc
         [SerializeField] private InternalEvent _activateSkeletonsEvent;
         [SerializeField] private InternalEvent _desactivateSkeletonsEvent;
         [SerializeField] private RockLaunch _rockLaunch;
+        [SerializeField] private GameObject _vfxSpawn;
+        [SerializeField] private ParticleSystem _vfxCasting;
+        [SerializeField] private ParticleSystem _vfxLaunch;
         private Animator _animator;
         private bool _isActive;
 
@@ -17,6 +20,9 @@ namespace Characters.Npc
             _animator = GetComponent<Animator>();
 
             transform.localScale = Vector3.zero;
+
+            _vfxCasting.gameObject.SetActive(false);
+            _vfxLaunch.gameObject.SetActive(false);
         }
 
 
@@ -42,6 +48,9 @@ namespace Characters.Npc
 
             DOVirtual.DelayedCall(Random.Range(0f, 1f), () =>
             {
+                GameObject spawn = Instantiate(_vfxSpawn, transform);
+                spawn.SetActive(true);
+
                 _animator.SetTrigger("Spawn");
 
                 transform.localScale = Vector3.one;
@@ -67,6 +76,9 @@ namespace Characters.Npc
         public void SpawnEnd()
         {
             _animator.SetTrigger("Spellcast");
+
+            _vfxCasting.gameObject.SetActive(true);
+
             _rockLaunch.Cast();
         }
 
@@ -74,7 +86,10 @@ namespace Characters.Npc
         public void SpellCastEnd()
         {
             _rockLaunch.Launch(transform.forward, 10f);
-            
+
+            _vfxCasting.gameObject.SetActive(false);
+            _vfxLaunch.gameObject.SetActive(true);
+
             DOVirtual.DelayedCall(1.5f, SpawnEnd);
         }
     }

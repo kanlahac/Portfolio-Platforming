@@ -20,7 +20,10 @@ namespace Characters.Npc.States
 
         public void StartState()
         {
-            _isActive = true;
+            DOVirtual.DelayedCall(3.2f, () =>
+            {
+                _isActive = true;
+            });
 
             _animator.SetBool("Awaken", true);
             _agent.ResetPath();
@@ -54,11 +57,7 @@ namespace Characters.Npc.States
                 _agent.destination = _player.transform.position;
             }
 
-            if (_agent.isOnOffMeshLink == false)
-            {
-                
-            }
-            else
+            if (_agent.isOnOffMeshLink == true)
             {
                 Jump();
             }
@@ -85,6 +84,7 @@ namespace Characters.Npc.States
             {
                 _agent.CompleteOffMeshLink();
                 _animator.SetBool("Jump", false);
+
                 _canJump = true;
             });
         }

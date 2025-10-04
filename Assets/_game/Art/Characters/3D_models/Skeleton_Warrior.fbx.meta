@@ -2057,7 +2057,7 @@ ModelImporter:
       curves: []
       events:
       - time: 1
-        functionName: StartFollow
+        functionName: EndAwakening
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

@@ -6,6 +6,8 @@ namespace Characters.Npc
 {
     sealed class RockLaunch : MonoBehaviour
     {
+        [SerializeField] private ParticleSystem _vfxHit;
+
         private Rigidbody _rigidbody;
         private Vector3 _initialPosition;
         private Vector3 _direction;
@@ -17,6 +19,8 @@ namespace Characters.Npc
 
             transform.localScale = Vector3.zero;
             _initialPosition = transform.localPosition;
+
+            _vfxHit.gameObject.SetActive(false);
         }
 
 
@@ -55,6 +59,8 @@ namespace Characters.Npc
             if (collision.transform.TryGetComponent(out IPlayerController playerController))
             {
                 playerController.AddForce(_direction, 40f);
+
+                _vfxHit.gameObject.SetActive(true);
 
                 GamepadTools.Vibrate(0.75f, 0.75f, 0.2f);
             }

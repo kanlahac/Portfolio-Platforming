@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace Characters.Player
@@ -5,9 +6,13 @@ namespace Characters.Player
     [RequireComponent(typeof (CharacterController))]
     sealed class ResetPosition : MonoBehaviour
     {
+        [SerializeField] private LevelData _levelData;
         [SerializeField] CharacterData _characterData;
         [SerializeField] float _deathHeight;
+        [SerializeField] private GameObject _model;
+        [SerializeField] private ParticleSystem _vfxSkull;
         private CharacterController _characterController;
+        private bool _canReset = true;
 
 
         private void Awake()
@@ -22,9 +27,22 @@ namespace Characters.Player
             {
                 _characterController.enabled = false;
 
-                transform.position = _characterData.ResetPosition;
+                _vfxSkull.Play();
+                _model.SetActive(false);
 
-                _characterController.enabled = true;
+                if (_canReset == false) return;
+
+                _canReset = false;
+
+                DOVirtual.DelayedCall(1.25f, () =>
+                {
+                    _model.SetActive(true);
+                    _levelData.AddDead();
+
+                    transform.position = _characterData.ResetPosition;
+                    _characterController.enabled = true;
+                    _canReset = true;
+                });
             }
         }
     }

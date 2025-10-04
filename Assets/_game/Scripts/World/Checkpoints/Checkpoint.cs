@@ -9,6 +9,13 @@ namespace World.Checkpoints
         [SerializeField] private Renderer _indicator;
         [SerializeField] private Material _activeMaterial;
         [SerializeField] private Material _inactiveMaterial;
+        [SerializeField] private ParticleSystem _vfxActive;
+
+
+        private void Awake()
+        {
+            _vfxActive.Stop();
+        }
 
 
         private void OnTriggerEnter(Collider other)
@@ -17,6 +24,8 @@ namespace World.Checkpoints
             {
                 _characterData.ResetPosition = transform.position;
                 _indicator.material = _activeMaterial;
+
+                _vfxActive.Play();
             }
         }
 
@@ -26,6 +35,8 @@ namespace World.Checkpoints
             if (_characterData.ResetPosition != transform.position && _indicator.material != _inactiveMaterial)
             {
                 _indicator.material = _inactiveMaterial;
+                
+                _vfxActive.Stop();
             }
         }
     }

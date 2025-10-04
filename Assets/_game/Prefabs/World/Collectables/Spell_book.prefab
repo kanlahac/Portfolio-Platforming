@@ -546,6 +546,9 @@ MonoBehaviour:
   _exitAction: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _levelData: {fileID: 11400000, guid: f18b32dc59af78847b8ce841500309ff, type: 2}
   _switchInputMap: {fileID: 11400000, guid: f6e53a8353946e04f950dbd8be64250c, type: 2}
+  _vfxPoof: {fileID: 9157105887711914197, guid: c4f829cb7dd4b864caf8832ec5b1ee55, type: 3}
+  _vfxFlash: {fileID: 7177991128484655659, guid: 59a35ab9f68edff40b6e5332bed330f5, type: 3}
+  _vfxOut: {fileID: 8791802859087666345, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
 --- !u!114 &6184343311023639804
 MonoBehaviour:
   m_ObjectHideFlags: 0

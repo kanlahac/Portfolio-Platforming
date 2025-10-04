@@ -13,7 +13,7 @@ namespace World.Decorations
             float randomLow = Random.Range(0.05f, 0.25f);
             float randomHigh = Random.Range(0.05f, 0.25f);
 
-            GamepadTools.Vibrate(randomLow, randomHigh, 0.1f);
+            if (other.CompareTag("Player")) GamepadTools.Vibrate(randomLow, randomHigh, 0.1f);
         }
     }
 }
