@@ -8,6 +8,7 @@ namespace World.Collectables
     {
         [SerializeField] private LevelData _levelData;
         [SerializeField] private ParticleSystem _vfxTaked;
+        [SerializeField] private AudioSource _soundCollected;
         private Collider _collider;
 
 
@@ -30,14 +31,16 @@ namespace World.Collectables
             if (other.CompareTag("Player"))
             {
                 _levelData.AddMug();
+                
                 _vfxTaked.Play();
+                _soundCollected.Play();
 
                 _collider.enabled = false;
 
                 GamepadTools.Vibrate(0.75f, 0.75f, 0.1f);
 
                 transform.DOScale(0f, 0.5f)
-                    .SetEase(Ease.InBounce)
+                    .SetEase(Ease.OutExpo)
                     .OnComplete(() =>
                     {
                         transform.DOKill();

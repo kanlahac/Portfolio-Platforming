@@ -16,6 +16,9 @@ namespace World.Collectables.SpellBook
         [SerializeField] private InternalEvent _switchInputMap;
         [SerializeField] private GameObject _vfxPoof;
         [SerializeField] private GameObject _vfxOut;
+        [SerializeField] private AudioSource _soundCollected;
+        [SerializeField] private AudioSource _soundOpening;
+        [SerializeField] private AudioSource _soundOpen;
         private SphereCollider _collider;
         private bool IsActive;
 
@@ -72,6 +75,7 @@ namespace World.Collectables.SpellBook
             GamepadTools.Vibrate(0.75f, 0.75f, 0.25f);
 
             ActiveParticles(_vfxPoof);
+            _soundCollected.Play();
 
             _switchInputMap.Event.Invoke();
 
@@ -89,7 +93,11 @@ namespace World.Collectables.SpellBook
                     .SetEase(Ease.InQuint)
             );
 
-            GamepadTools.IncrementalVibrate(0.5f, 0.5f, 3.5f, Ease.InQuint);
+            DOVirtual.DelayedCall(2f, () =>
+            {
+                _soundOpening.Play();
+                GamepadTools.IncrementalVibrate(0.5f, 0.5f, 1.75f, Ease.InQuint);
+            });
 
             sequence.AppendCallback(() =>
             {
@@ -97,6 +105,7 @@ namespace World.Collectables.SpellBook
                 _openBook.localScale = Vector3.one;
 
                 ActiveParticles(_vfxOut);
+                _soundOpen.Play();
 
                 _bookCamera.Priority = 20;
 
@@ -118,6 +127,7 @@ namespace World.Collectables.SpellBook
             _bookCamera.Priority = 0;
 
             GamepadTools.Vibrate(0.5f, 0.5f, 0.15f);
+            _soundOpen.Play();
 
             transform.DOKill();
 

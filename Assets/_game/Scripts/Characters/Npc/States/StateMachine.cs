@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Characters.Npc.States
 {
-    sealed class StateMachine : MonoBehaviour,IInteractable
+    public class StateMachine : MonoBehaviour,IInteractable
     {
         [HideInInspector] public EnemyStates CurrentState;
         private Dictionary<EnemyStates, IEnemyState> _statesDictionary = new Dictionary<EnemyStates, IEnemyState>();

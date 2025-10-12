@@ -9,70 +9,73 @@ namespace Characters.Player
     [RequireComponent(typeof(CharacterController), typeof(CharacterController))]
     sealed class PlayerJump : MonoBehaviour
     {
-        [SerializeField] private CharacterData _characterData;
-        [SerializeField] private InputActionReference _jumpAction;
-        private CharacterController _characterController;
-        private IPlayerController _playerController;
-        private bool _isAirborne;
+        public CharacterData characterData;
+        public InputActionReference jumpAction;
+        public AudioSource soundJump;
+        private CharacterController m_characterController;
+        private IPlayerController m_playerController;
+        private bool m_isAirborne;
 
 
         private void Awake()
         {
-            _characterController = GetComponent<CharacterController>();
-            _playerController = GetComponent<IPlayerController>();
+            m_characterController = GetComponent<CharacterController>();
+            m_playerController = GetComponent<IPlayerController>();
         }
 
 
         private void OnEnable()
         {
-            _jumpAction.action.performed += Jump;
+            jumpAction.action.performed += Jump;
         }
 
 
         private void OnDisable()
         {
-            _jumpAction.action.performed -= Jump;
+            jumpAction.action.performed -= Jump;
         }
 
 
         private void Update()
         {
-            bool isGrounded = _characterController.isGrounded;
+            bool isGrounded = m_characterController.isGrounded;
 
             if (isGrounded)
             {
-                if (_isAirborne)
+                if (m_isAirborne)
                 {
                     Landed();
                     
-                    _isAirborne = false;
+                    m_isAirborne = false;
                 }
             }
             else
             {
-                _isAirborne = true;
+                m_isAirborne = true;
             }
         }
 
 
         private void Jump(InputAction.CallbackContext context)
         {
-            if (_characterController.isGrounded == false) return;
+            if (m_characterController.isGrounded == false) return;
+
+            soundJump.Play();
 
             GamepadTools.Vibrate(0.3f, 0.4f, 0.1f);
 
             transform.DOScale(Vector3.one * 0.9f, 0.125f)
                 .SetLoops(2, LoopType.Yoyo);
 
-            _playerController.AddForce(Vector3.up, _characterData.RuntimeStats.JumpForce);
+            m_playerController.AddForce(Vector3.up, characterData.RuntimeStats.JumpForce);
 
-            _isAirborne = true;
+            m_isAirborne = true;
         }
 
 
         private void Landed()
         {
-            
+            //onLanded?.Invoke();
         }
     }
 }

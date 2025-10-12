@@ -11,6 +11,7 @@ namespace Characters.Player
         [SerializeField] float _deathHeight;
         [SerializeField] private GameObject _model;
         [SerializeField] private ParticleSystem _vfxSkull;
+        [SerializeField] private AudioSource _soundReset;
         private CharacterController _characterController;
         private bool _canReset = true;
 
@@ -28,6 +29,7 @@ namespace Characters.Player
                 _characterController.enabled = false;
 
                 _vfxSkull.Play();
+                _soundReset.Play();
                 _model.SetActive(false);
 
                 if (_canReset == false) return;
